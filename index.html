@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação — 1DEVIE-1/26</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f5f5f3;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 0.5px solid #ddd;
+    padding: 2.5rem 2rem;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .logo {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.4rem;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 2rem;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 0.4rem;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border 0.15s;
+  }
+  input[type="text"]:focus { border-color: #185FA5; }
+  button {
+    width: 100%;
+    padding: 11px;
+    background: #185FA5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover { background: #0C447C; }
+  #resultado { margin-top: 1.5rem; }
+  .success-box {
+    background: #EAF3DE;
+    border: 0.5px solid #97C459;
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .success-box .nome {
+    font-size: 15px;
+    font-weight: 500;
+    color: #27500A;
+    margin-bottom: 0.75rem;
+  }
+  .success-box .instrucao {
+    font-size: 13px;
+    color: #3B6D11;
+    margin-bottom: 1rem;
+  }
+  .btn-link {
+    display: block;
+    text-align: center;
+    background: #27500A;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-link:hover { background: #3B6D11; }
+  .error-box {
+    background: #FCEBEB;
+    border: 0.5px solid #F09595;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    color: #791F1F;
+  }
+  .hint {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">SENAI · 1DEVIE-1/26</div>
+  <h1>Avaliação</h1>
+  <p class="subtitle">Digite sua matrícula ou CPF para acessar seu link individual.</p>
+
+  <label for="busca">Matrícula ou CPF</label>
+  <input type="text" id="busca" placeholder="Ex: 26170216 ou 424.073.968-39" autocomplete="off" />
+  <button onclick="buscar()">Buscar meu link</button>
+
+  <div id="resultado"></div>
+  <p class="hint">Apenas você pode ver o seu link.</p>
+</div>
+
+<script>
+const alunos = [
+  {matricula:"26170216",cpf:"424.073.968-39",nome:"Ana Francisca da Silva Dutra",link:"https://nam.dcv.ms/ephhP5xGLt"},
+  {matricula:"26169882",cpf:"495.822.738-52",nome:"Anna Júlia Concolato de Oliveira",link:"https://nam.dcv.ms/zzNi8DucLT"},
+  {matricula:"26170132",cpf:"241.665.058-07",nome:"Beatriz Barros de Sousa",link:"https://nam.dcv.ms/Bx4XDwFd8j"},
+  {matricula:"26169682",cpf:"554.690.118-79",nome:"Beatriz Santana Cordeiro",link:"https://nam.dcv.ms/r5yTX5bu7j"},
+  {matricula:"26169699",cpf:"584.723.358-28",nome:"Bruno Dias Dorigão Rodrigues",link:"https://nam.dcv.ms/6CEnjktmvz"},
+  {matricula:"26170218",cpf:"567.286.098-22",nome:"Davi Miguel Guerra",link:"https://nam.dcv.ms/Q6Tn0EnokN"},
+  {matricula:"26169910",cpf:"549.958.478-80",nome:"Gabriel Lúcio de Araujo",link:"https://nam.dcv.ms/zO9x6sfv9S"},
+  {matricula:"26169814",cpf:"241.646.928-20",nome:"Gabriela de Souza Lima de Oliveira",link:"https://nam.dcv.ms/mI2LRzcX9P"},
+  {matricula:"26169648",cpf:"546.007.968-37",nome:"Giovana Santana Pestana",link:"https://nam.dcv.ms/yN5lqM9BCn"},
+  {matricula:"26170029",cpf:"502.338.268-07",nome:"Gustavo Couto Sathler Avelino Abreu",link:"https://nam.dcv.ms/TMeekb8uiH"},
+  {matricula:"26169650",cpf:"546.897.448-74",nome:"Isabeli Sousa Martins",link:"https://nam.dcv.ms/0LokGWT96y"},
+  {matricula:"26169672",cpf:"244.174.988-90",nome:"John Wensky Pierre",link:"https://nam.dcv.ms/Rb6nXp5oHr"},
+  {matricula:"26169937",cpf:"552.168.858-70",nome:"Jonas Dawid Fernandes Ricardo",link:"https://nam.dcv.ms/hA1fLQnGet"},
+  {matricula:"26169865",cpf:"498.426.368-79",nome:"Juan Pablo da Assumpção",link:"https://nam.dcv.ms/NrVEDrjLCl"},
+  {matricula:"26169790",cpf:"160.880.606-54",nome:"Júlia de Moraes Sacconi",link:"https://nam.dcv.ms/3KiiquEShv"},
+  {matricula:"26170227",cpf:"557.568.468-75",nome:"Júlia Fernanda dos Santos Pereira",link:"https://nam.dcv.ms/mPL3YvdjOf"},
+  {matricula:"26169812",cpf:"606.746.588-41",nome:"Kauan Rodrigo de Mello",link:"https://nam.dcv.ms/wK2uUGnYaw"},
+  {matricula:"26169867",cpf:"574.282.768-70",nome:"Laura Cristina Lucas da Silva",link:"https://nam.dcv.ms/e4AYzoH7xO"},
+  {matricula:"26169787",cpf:"599.100.408-08",nome:"Laura Gonçalves Nazareth",link:"https://nam.dcv.ms/y16D1tDRBJ"},
+  {matricula:"26169810",cpf:"544.481.558-38",nome:"Laura Rizzo de Araujo Guilherme",link:"https://nam.dcv.ms/HmqobJ9y89"},
+  {matricula:"26169915",cpf:"514.460.938-40",nome:"Leonardo Barbosa Pereira",link:"https://nam.dcv.ms/4c0LHJWFwI"},
+  {matricula:"26169685",cpf:"485.856.318-99",nome:"Leonardo Bertanha de Paula",link:"https://nam.dcv.ms/lO3M9GtGv6"},
+  {matricula:"26169902",cpf:"592.501.618-16",nome:"Lidia Eliana Rodrigues Ferreira",link:"https://nam.dcv.ms/aDghdLSJTs"},
+  {matricula:"26169876",cpf:"570.153.948-20",nome:"Lívia Vitória Santana de Souza",link:"https://nam.dcv.ms/H7PA2tsHLc"},
+  {matricula:"26170214",cpf:"454.042.708-37",nome:"Manuella Barros de Souza Rossatt",link:"https://nam.dcv.ms/3yE7g2xDon"},
+  {matricula:"26169765",cpf:"147.046.129-37",nome:"Marcos Vinicio Vailant Oliveira",link:"https://nam.dcv.ms/4B5Y81QHYx"},
+  {matricula:"26169878",cpf:"504.611.288-45",nome:"Mônyke Araújo do Nascimento",link:"https://nam.dcv.ms/3Gta0v4xR8"},
+  {matricula:"26169862",cpf:"236.748.678-69",nome:"Nicolas Yuhei Nomi",link:"https://nam.dcv.ms/PfI2AAIkGu"},
+  {matricula:"26169691",cpf:"570.383.628-01",nome:"Nicollas Lombas de Souza da Silva",link:"https://nam.dcv.ms/EZo2C8car8"},
+  {matricula:"26169676",cpf:"564.687.648-66",nome:"Pablo Henrique Ribeiro e Silva",link:"https://nam.dcv.ms/hcSbQEv2mW"},
+  {matricula:"26169695",cpf:"543.106.198-43",nome:"Vinícius Henrique dos Santos Souza",link:"https://nam.dcv.ms/5XMd1xV3rg"},
+  {matricula:"26169912",cpf:"599.055.438-99",nome:"Virginia Sarah de Souza Santos",link:"https://nam.dcv.ms/j70KxXn9JN"},
+  {matricula:"26169880",cpf:"545.737.148-47",nome:"Vitória Souza Viana",link:"https://nam.dcv.ms/lgHwScQVwC"},
+];
+
+function normalizar(s) {
+  return s.replace(/[\.\-\s]/g, '').toLowerCase();
+}
+
+function buscar() {
+  const termo = normalizar(document.getElementById('busca').value.trim());
+  const div = document.getElementById('resultado');
+  if (!termo) { div.innerHTML = ''; return; }
+
+  const aluno = alunos.find(a =>
+    normalizar(a.matricula) === termo || normalizar(a.cpf) === termo
+  );
+
+  if (aluno) {
+    div.innerHTML = `
+      <div class="success-box">
+        <p class="nome">${aluno.nome}</p>
+        <p class="instrucao">Clique no botão abaixo para acessar sua avaliação. Não compartilhe este link.</p>
+        <a class="btn-link" href="${aluno.link}" target="_blank" rel="noopener">Acessar minha avaliação →</a>
+      </div>`;
+  } else {
+    div.innerHTML = `<div class="error-box">Matrícula ou CPF não encontrado. Verifique e tente novamente.</div>`;
+  }
+}
+
+document.getElementById('busca').addEventListener('keydown', e => {
+  if (e.key === 'Enter') buscar();
+});
+</script>
+</body>
+</html>
